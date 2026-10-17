@@ -1,6 +1,6 @@
 ---
 title: Go 从零开始
-sidebar_position: 1
+sidebar_position: 2
 ---
 
 # Go 从零开始
