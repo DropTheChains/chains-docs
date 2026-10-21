@@ -1,0 +1,309 @@
+{
+  "username": "DropTheChains",
+  "fetchedAt": "2026-10-21T17:44:48.286Z",
+  "repos": [
+    {
+      "name": "chains-docs",
+      "description": "",
+      "url": "https://github.com/DropTheChains/chains-docs",
+      "homepage": "https://chains-docs.pages.dev/",
+      "language": "TypeScript",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "isFork": false,
+      "isArchived": false,
+      "pushedAt": "2026-10-17T12:18:08Z"
+    },
+    {
+      "name": "rea",
+      "description": "Reverse engineer anything with agents, from app behavior down to native binaries.",
+      "url": "https://github.com/DropTheChains/rea",
+      "homepage": "https://rea.tools",
+      "language": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "isFork": true,
+      "isArchived": false,
+      "pushedAt": "2026-10-09T13:42:13Z"
+    },
+    {
+      "name": "Python-Start",
+      "description": "Python-Start",
+      "url": "https://github.com/DropTheChains/Python-Start",
+      "homepage": "",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "isFork": false,
+      "isArchived": false,
+      "pushedAt": "2026-09-27T15:57:18Z"
+    },
+    {
+      "name": "MindFlow-JavaSwing",
+      "description": "",
+      "url": "https://github.com/DropTheChains/MindFlow-JavaSwing",
+      "homepage": "",
+      "language": "Java",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "isFork": false,
+      "isArchived": false,
+      "pushedAt": "2026-07-29T13:01:56Z"
+    },
+    {
+      "name": "selfteaching-study",
+      "description": "selfteaching-study",
+      "url": "https://github.com/DropTheChains/selfteaching-study",
+      "homepage": "",
+      "language": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "isFork": true,
+      "isArchived": false,
+      "pushedAt": "2026-05-20T23:38:19Z"
+    },
+    {
+      "name": "RuoYi-Vue",
+      "description": ":tada: (RuoYi)官方仓库 基于SpringBoot，Spring Security，JWT，Vue & Element 的前后端分离权限管理系统，同时提供了 Vue3 的版本",
+      "url": "https://github.com/DropTheChains/RuoYi-Vue",
+      "homepage": "http://ruoyi.vip",
+      "language": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "isFork": true,
+      "isArchived": false,
+      "pushedAt": "2025-09-12T07:41:20Z"
+    },
+    {
+      "name": "SpringBoot-Vue-Forum",
+      "description": "",
+      "url": "https://github.com/DropTheChains/SpringBoot-Vue-Forum",
+      "homepage": "",
+      "language": "Java",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "isFork": false,
+      "isArchived": false,
+      "pushedAt": "2025-06-07T15:26:24Z"
+    },
+    {
+      "name": "KenkoDrive",
+      "description": "我的云盘",
+      "url": "https://github.com/DropTheChains/KenkoDrive",
+      "homepage": "",
+      "language": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "isFork": true,
+      "isArchived": false,
+      "pushedAt": "2024-11-19T02:29:00Z"
+    },
+    {
+      "name": "geekTimeDocs",
+      "description": "极客时间专栏 md （在线阅读参考https://learn.lianglianglee.com/）  link address and reposted blogs/resources about  programming",
+      "url": "https://github.com/DropTheChains/geekTimeDocs",
+      "homepage": "",
+      "language": "",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "isFork": true,
+      "isArchived": false,
+      "pushedAt": "2024-07-11T05:57:31Z"
+    },
+    {
+      "name": "library-management",
+      "description": "library-springboot",
+      "url": "https://github.com/DropTheChains/library-management",
+      "homepage": "",
+      "language": "Vue",
+      "stars": 4,
+      "forks": 0,
+      "topics": [],
+      "isFork": false,
+      "isArchived": false,
+      "pushedAt": "2023-08-01T05:03:12Z"
+    }
+  ],
+  "starred": [
+    {
+      "name": "Win11Debloat",
+      "fullName": "Raphire/Win11Debloat",
+      "url": "https://github.com/Raphire/Win11Debloat",
+      "description": "A simple, lightweight PowerShell script that allows you to remove pre-installed apps, disable telemetry, as well as perform various other changes to declutter and customize your Windows experience. Win11Debloat works for both Windows 10 and Windows 11.",
+      "language": "PowerShell",
+      "stars": 60322,
+      "starredAt": "2026-10-19T19:22:52Z"
+    },
+    {
+      "name": "folia-major",
+      "fullName": "chthollyphile/folia-major",
+      "url": "https://github.com/chthollyphile/folia-major",
+      "description": "专注于绚丽的歌词动画效果的本地音乐/navidrome/第三方多平台在线音乐播放器",
+      "language": "TypeScript",
+      "stars": 8714,
+      "starredAt": "2026-10-18T17:02:47Z"
+    },
+    {
+      "name": "the-craft-of-selfteaching",
+      "fullName": "xiaolai/the-craft-of-selfteaching",
+      "url": "https://github.com/xiaolai/the-craft-of-selfteaching",
+      "description": "One has no future if one couldn't teach themself.",
+      "language": "Jupyter Notebook",
+      "stars": 17870,
+      "starredAt": "2026-10-14T15:15:02Z"
+    },
+    {
+      "name": "vibe-knowledge-film",
+      "fullName": "HeyChengC/vibe-knowledge-film",
+      "url": "https://github.com/HeyChengC/vibe-knowledge-film",
+      "description": "抖音爆款Vibe知识大赏知识短片skill，深度拆解爆款视频，复刻画风，导演分镜表，自动配音效，一键出片",
+      "language": "JavaScript",
+      "stars": 499,
+      "starredAt": "2026-10-11T09:50:20Z"
+    },
+    {
+      "name": "mygo",
+      "fullName": "egoist/mygo",
+      "url": "https://github.com/egoist/mygo",
+      "description": "Develop desktop apps with native UI or web frontend in Go",
+      "language": "Go",
+      "stars": 2553,
+      "starredAt": "2026-10-09T14:07:03Z"
+    },
+    {
+      "name": "edit",
+      "fullName": "microsoft/edit",
+      "url": "https://github.com/microsoft/edit",
+      "description": "We all edit.",
+      "language": "Rust",
+      "stars": 14717,
+      "starredAt": "2026-10-06T07:00:46Z"
+    },
+    {
+      "name": "Foundations-of-LLMs",
+      "fullName": "ZJU-LLMs/Foundations-of-LLMs",
+      "url": "https://github.com/ZJU-LLMs/Foundations-of-LLMs",
+      "description": "A book for Learning the Foundations of LLMs",
+      "language": "",
+      "stars": 18336,
+      "starredAt": "2026-09-30T17:58:08Z"
+    },
+    {
+      "name": "native-subtitle-quote-image",
+      "fullName": "chengyi-ai/native-subtitle-quote-image",
+      "url": "https://github.com/chengyi-ai/native-subtitle-quote-image",
+      "description": "保留视频内嵌字幕，精确取帧并生成 3:4 社交长图的 Agent Skill",
+      "language": "Python",
+      "stars": 2727,
+      "starredAt": "2026-09-28T17:31:51Z"
+    },
+    {
+      "name": "csapp-zh-markdown",
+      "fullName": "SunnyMaria/csapp-zh-markdown",
+      "url": "https://github.com/SunnyMaria/csapp-zh-markdown",
+      "description": "CSAPP 中文文档与学习资料：《深入理解计算机系统》第三版全章节 Markdown，含练习题答案、八大实验中文翻译及官方自学实验包，方便在线阅读与离线学习。",
+      "language": "Python",
+      "stars": 1049,
+      "starredAt": "2026-09-27T11:31:22Z"
+    },
+    {
+      "name": "OmniVoice",
+      "fullName": "k2-fsa/OmniVoice",
+      "url": "https://github.com/k2-fsa/OmniVoice",
+      "description": "High-Quality Voice Cloning TTS for 600+ Languages",
+      "language": "Python",
+      "stars": 15399,
+      "starredAt": "2026-09-10T15:32:24Z"
+    },
+    {
+      "name": "fastapi-admin-v4",
+      "fullName": "lijianqiao/fastapi-admin-v4",
+      "url": "https://github.com/lijianqiao/fastapi-admin-v4",
+      "description": "A full-stack RBAC admin console built with FastAPI and React. Manage users, roles, and permissions with JWT dual-token auth, revocable refresh sessions, and API-level permission checks.基于 FastAPI + React 的全栈 RBAC 管理后台：用户 / 角色 / 权限、JWT 双 Token、可撤销会话，以及接口级权限校验。",
+      "language": "Python",
+      "stars": 3,
+      "starredAt": "2026-09-03T13:45:14Z"
+    },
+    {
+      "name": "GolangCodingTime",
+      "fullName": "iswbm/GolangCodingTime",
+      "url": "https://github.com/iswbm/GolangCodingTime",
+      "description": "Go编程时光，一个零基础入门 Golang 的教程",
+      "language": "Python",
+      "stars": 1414,
+      "starredAt": "2026-05-12T16:20:22Z"
+    },
+    {
+      "name": "Remove-MS-Edge",
+      "fullName": "ShadowWhisperer/Remove-MS-Edge",
+      "url": "https://github.com/ShadowWhisperer/Remove-MS-Edge",
+      "description": "Uninstall Microsoft Edge with a batch script.",
+      "language": "Batchfile",
+      "stars": 5530,
+      "starredAt": "2025-08-24T08:22:06Z"
+    },
+    {
+      "name": "jadx",
+      "fullName": "skylot/jadx",
+      "url": "https://github.com/skylot/jadx",
+      "description": "Dex to Java decompiler",
+      "language": "Java",
+      "stars": 51155,
+      "starredAt": "2025-08-22T15:44:53Z"
+    },
+    {
+      "name": "clash-verge-rev",
+      "fullName": "clash-verge-rev/clash-verge-rev",
+      "url": "https://github.com/clash-verge-rev/clash-verge-rev",
+      "description": "A modern GUI client based on Tauri, designed to run in Windows, macOS and Linux for tailored proxy experience",
+      "language": "Rust",
+      "stars": 152968,
+      "starredAt": "2025-07-05T11:51:55Z"
+    },
+    {
+      "name": "KenkoDrive",
+      "fullName": "AkagiYui/KenkoDrive",
+      "url": "https://github.com/AkagiYui/KenkoDrive",
+      "description": "我的云盘",
+      "language": "Kotlin",
+      "stars": 18,
+      "starredAt": "2025-06-05T23:05:43Z"
+    },
+    {
+      "name": "geektime-books",
+      "fullName": "it-ebooks-0/geektime-books",
+      "url": "https://github.com/it-ebooks-0/geektime-books",
+      "description": ":books: 极客时间电子书",
+      "language": "",
+      "stars": 13415,
+      "starredAt": "2025-05-25T17:38:06Z"
+    },
+    {
+      "name": "docker_installer",
+      "fullName": "tech-shrimp/docker_installer",
+      "url": "https://github.com/tech-shrimp/docker_installer",
+      "description": "Docker官方安装包，用来解决因国内网络无法安装使用Docker的问题",
+      "language": "",
+      "stars": 3477,
+      "starredAt": "2025-05-06T15:51:57Z"
+    },
+    {
+      "name": "EmberGraph",
+      "fullName": "DrEden33773/EmberGraph",
+      "url": "https://github.com/DrEden33773/EmberGraph",
+      "description": "To query a pattern on multi directed graph with label / attribute filtering efficiently, support Neo4j and SQLite3 as the storage layer.",
+      "language": "Rust",
+      "stars": 7,
+      "starredAt": "2025-05-04T16:19:52Z"
+    }
+  ]
+}

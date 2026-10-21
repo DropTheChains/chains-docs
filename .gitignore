@@ -20,3 +20,6 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
+
+# 本地页面预览截图（不提交）
+/.preview/

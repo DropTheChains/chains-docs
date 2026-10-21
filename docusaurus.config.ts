@@ -43,6 +43,10 @@ const config: Config = {
     locales: ['en'],
   },
 
+  // 站点插件：构建时抓取 GitHub 公开仓库，供「项目」页使用
+  // 公开仓库列表接口不需要授权，只有读取私有仓库或提高限额时才需要 GITHUB_TOKEN
+  plugins: ['./plugins/github-projects'],
+
   // 预设配置，决定文档、博客、主题等功能
   presets: [
     [
@@ -97,7 +101,12 @@ const config: Config = {
           sidebarId: 'noteSidebar', // 关联 sidebars.ts 中的 sidebarId
           position: 'left', // 显示在导航栏左侧
           label: '笔记', // 菜单项名称
-        }, 
+        },
+        {
+          to: '/projects', // 自定义页面路由，对应 src/pages/projects.tsx
+          label: '项目', // 菜单项名称
+          position: 'left', // 显示在导航栏左侧
+        },
         // {
         //   href: 'https://github.com/facebook/docusaurus', // 外部链接
         //   label: 'GitHub', // 菜单项名称

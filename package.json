@@ -12,6 +12,7 @@
     "serve": "docusaurus serve",
     "write-translations": "docusaurus write-translations",
     "write-heading-ids": "docusaurus write-heading-ids",
+    "update:projects": "node plugins/github-projects/update-snapshot.js",
     "typecheck": "tsc"
   },
   "dependencies": {
