@@ -88,12 +88,18 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
+  width: 100%;
   padding: 0.4rem 0.75rem;
+  border: 0;
   border-left: 3px solid transparent;
   border-radius: 0 6px 6px 0;
+  background: transparent;
+  font-family: inherit;
   font-size: 0.86rem;
   color: var(--ifm-color-emphasis-800);
+  text-align: left;
   text-decoration: none;
+  cursor: pointer;
 }
 
 .navItem:hover {
@@ -117,127 +123,27 @@
   white-space: nowrap;
 }
 
-.navItemTag {
+.navItemCount {
   flex: none;
-  padding: 0 0.3rem;
-  border: 1px solid var(--ifm-color-emphasis-300);
-  border-radius: 4px;
-  font-size: 0.66rem;
-  line-height: 1.4;
-  color: var(--ifm-color-emphasis-600);
-}
-
-/* ---------- Star 过的仓库 ---------- */
-
-.starredSection {
-  margin-top: 1.25rem;
-  padding-top: 0.5rem;
-  border-top: 1px solid var(--ifm-color-emphasis-200);
-}
-
-.sectionToggle {
-  display: flex;
-  gap: 0.5rem;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  padding: 0.45rem 0.75rem;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--ifm-color-emphasis-600);
-  font-family: inherit;
   font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  cursor: pointer;
-}
-
-.sectionToggle:hover {
-  color: var(--ifm-color-primary);
-}
-
-.sectionLabel {
-  display: inline-flex;
-  gap: 0.4rem;
-  align-items: center;
-}
-
-.sectionCount {
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0;
-  color: var(--ifm-color-emphasis-500);
-}
-
-.chevron {
-  flex: none;
-  color: var(--ifm-color-emphasis-500);
-  transition: transform 0.15s ease;
-}
-
-.chevronCollapsed {
-  transform: rotate(-90deg);
-}
-
-.starredList {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  padding: 0;
-  margin: 0;
-  list-style: none;
-}
-
-.starredItem {
-  display: flex;
-  gap: 0.5rem;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.4rem 0.75rem;
-  border-radius: 6px;
-  font-size: 0.82rem;
-  color: var(--ifm-color-emphasis-800);
-  text-decoration: none;
-}
-
-.starredItem:hover {
-  background: var(--ifm-color-emphasis-100);
-  color: var(--ifm-color-primary);
-  text-decoration: none;
-}
-
-.starredName {
-  flex: 1 1 auto;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.starredStars {
-  display: inline-flex;
-  flex: none;
-  gap: 0.2rem;
-  align-items: center;
-  font-size: 0.7rem;
   font-variant-numeric: tabular-nums;
   color: var(--ifm-color-emphasis-500);
 }
 
-.starredFooter {
-  display: inline-flex;
-  gap: 0.25rem;
-  align-items: center;
-  margin-top: 0.35rem;
-  padding: 0.35rem 0.75rem;
-  font-size: 0.78rem;
-  color: var(--ifm-color-primary);
-  text-decoration: none;
+.navItem svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
 }
 
-.starredFooter:hover {
-  text-decoration: underline;
+.navIcon {
+  color: var(--ifm-color-emphasis-500);
+}
+
+.navItemActive .repoIcon,
+.navItemActive .navIcon,
+.navItemActive .navItemCount {
+  color: var(--ifm-color-primary);
 }
 
 .profileFooter {

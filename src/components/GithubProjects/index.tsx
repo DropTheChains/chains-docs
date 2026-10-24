@@ -39,6 +39,9 @@ type GithubProjectsData = {
 
 type RepoFilter = 'all' | 'origin' | 'fork';
 
+/** 左侧分类选项卡：我的仓库 / 我 Star 过的仓库 */
+type ProjectView = 'repos' | 'starred';
+
 /** GitHub 官方语言配色，未知语言使用中性灰 */
 const LANGUAGE_COLORS: Record<string, string> = {
   TypeScript: '#3178c6',
@@ -151,11 +154,23 @@ export default function GithubProjects(): React.JSX.Element {
   const username = data?.username ?? 'DropTheChains';
   const profileUrl = `https://github.com/${username}`;
 
+  // 没有自己的仓库时直接落到 Star 分类，避免打开页面就是空的
+  const [view, setView] = useState<ProjectView>(
+    repos.length === 0 && starred.length > 0 ? 'starred' : 'repos',
+  );
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<RepoFilter>('all');
-  const [activeRepo, setActiveRepo] = useState<string | null>(null);
   const [navOpen, setNavOpen] = useState(false);
-  const [starredOpen, setStarredOpen] = useState(true);
+
+  const isStarredView = view === 'starred';
+
+  const switchView = (next: ProjectView) => {
+    setView(next);
+    // 两个分类的搜索与筛选互不影响，切换时重置
+    setQuery('');
+    setFilter('all');
+    setNavOpen(false);
+  };
 
   const counts = useMemo(
     () => ({
@@ -185,7 +200,23 @@ export default function GithubProjects(): React.JSX.Element {
     });
   }, [repos, filter, query]);
 
-  const showSidebar = repos.length > 0;
+  const visibleStarred = useMemo(() => {
+    const keyword = query.trim().toLowerCase();
+    if (!keyword) {
+      return starred;
+    }
+    return starred.filter((repo) =>
+      [repo.fullName, repo.name, repo.description, repo.language]
+        .join(' ')
+        .toLowerCase()
+        .includes(keyword),
+    );
+  }, [starred, query]);
+
+  const showSidebar = repos.length > 0 || starred.length > 0;
+  const visibleCount = isStarredView
+    ? visibleStarred.length
+    : visibleRepos.length;
 
   return (
     <div className={styles.page}>
@@ -220,95 +251,45 @@ export default function GithubProjects(): React.JSX.Element {
               </span>
             </div>
 
-            <nav aria-label="全部项目">
-              <p className={styles.sidebarTitle}>全部项目</p>
+            <nav aria-label="项目分类">
+              <p className={styles.sidebarTitle}>项目分类</p>
               <ul className={styles.navList}>
-                {repos.map((repo) => (
-                  <li key={repo.name}>
-                    <a
+                {repos.length > 0 && (
+                  <li>
+                    <button
+                      type="button"
                       className={clsx(
                         styles.navItem,
-                        activeRepo === repo.name && styles.navItemActive,
+                        !isStarredView && styles.navItemActive,
                       )}
-                      href={`#${anchorId(repo.name)}`}
-                      onClick={() => {
-                        setActiveRepo(repo.name);
-                        setNavOpen(false);
-                      }}>
-                      <span className={styles.navItemName}>{repo.name}</span>
-                      {repo.isFork && (
-                        <span className={styles.navItemTag}>fork</span>
-                      )}
-                    </a>
+                      onClick={() => switchView('repos')}
+                      aria-current={!isStarredView ? 'page' : undefined}>
+                      <RepoIcon />
+                      <span className={styles.navItemName}>全部项目</span>
+                      <span className={styles.navItemCount}>{repos.length}</span>
+                    </button>
                   </li>
-                ))}
+                )}
+                {starred.length > 0 && (
+                  <li>
+                    <button
+                      type="button"
+                      className={clsx(
+                        styles.navItem,
+                        isStarredView && styles.navItemActive,
+                      )}
+                      onClick={() => switchView('starred')}
+                      aria-current={isStarredView ? 'page' : undefined}>
+                      <StarIcon className={styles.navIcon} />
+                      <span className={styles.navItemName}>Star 过的</span>
+                      <span className={styles.navItemCount}>
+                        {starred.length}
+                      </span>
+                    </button>
+                  </li>
+                )}
               </ul>
             </nav>
-
-            {starred.length > 0 && (
-              <section className={styles.starredSection}>
-                <button
-                  type="button"
-                  className={styles.sectionToggle}
-                  onClick={() => setStarredOpen((open) => !open)}
-                  aria-expanded={starredOpen}
-                  aria-controls="starred-list">
-                  <span className={styles.sectionLabel}>
-                    Star 过的
-                    <span className={styles.sectionCount}>{starred.length}</span>
-                  </span>
-                  <svg
-                    className={clsx(
-                      styles.chevron,
-                      !starredOpen && styles.chevronCollapsed,
-                    )}
-                    viewBox="0 0 16 16"
-                    width="12"
-                    height="12"
-                    aria-hidden="true"
-                    fill="currentColor">
-                    <path d="M12.78 5.22a.749.749 0 0 1 0 1.06l-4.25 4.25a.749.749 0 0 1-1.06 0L3.22 6.28a.749.749 0 1 1 1.06-1.06L8 8.939l3.72-3.719a.749.749 0 0 1 1.06 0Z" />
-                  </svg>
-                </button>
-
-                {starredOpen && (
-                  <>
-                    <ul className={styles.starredList} id="starred-list">
-                      {starred.map((repo) => (
-                        <li key={repo.fullName}>
-                          <a
-                            className={styles.starredItem}
-                            href={repo.url}
-                            target="_blank"
-                            rel="noreferrer noopener"
-                            title={
-                              repo.description
-                                ? `${repo.fullName} — ${repo.description}`
-                                : repo.fullName
-                            }
-                            onClick={() => setNavOpen(false)}>
-                            <span className={styles.starredName}>
-                              {repo.fullName}
-                            </span>
-                            <span className={styles.starredStars}>
-                              <StarIcon />
-                              {formatStars(repo.stars)}
-                            </span>
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                    <a
-                      className={styles.starredFooter}
-                      href={`${profileUrl}?tab=stars`}
-                      target="_blank"
-                      rel="noreferrer noopener">
-                      查看全部 Star <span aria-hidden="true">↗</span>
-                    </a>
-                  </>
-                )}
-              </section>
-            )}
 
             <a
               className={styles.profileFooter}
@@ -323,19 +304,21 @@ export default function GithubProjects(): React.JSX.Element {
 
       <main className={styles.content}>
         <header className={styles.header}>
-          <h1 className={styles.title}>项目</h1>
+          <h1 className={styles.title}>{isStarredView ? 'Star 过的' : '项目'}</h1>
           <p className={styles.subtitle}>
-            这里是我在 GitHub 上开源的仓库合集，涵盖笔记、全栈练习与各种实验性项目。
-            点击任意卡片即可跳转到对应的 GitHub 仓库查看源码。
+            {isStarredView
+              ? '这里是我在 GitHub 上 Star 过的仓库，按 Star 时间倒序排列。点击任意卡片即可跳转到对应的 GitHub 仓库查看源码。'
+              : '这里是我在 GitHub 上开源的仓库合集，涵盖笔记、全栈练习与各种实验性项目。点击任意卡片即可跳转到对应的 GitHub 仓库查看源码。'}
           </p>
           <p className={styles.meta}>
-            共 {repos.length} 个公开仓库
-            {starred.length > 0 && ` · Star 过 ${starred.length} 个仓库`}
+            {isStarredView
+              ? `共 ${starred.length} 个 Star 仓库`
+              : `共 ${repos.length} 个公开仓库`}
             {data?.fetchedAt && ` · 数据同步于 ${formatDate(data.fetchedAt)}`}
           </p>
         </header>
 
-        {repos.length === 0 ? (
+        {!showSidebar ? (
           <div className={styles.empty}>
             <p>暂时没有读取到仓库数据。</p>
             <p>
@@ -364,7 +347,7 @@ export default function GithubProjects(): React.JSX.Element {
                     fill="currentColor">
                     <path d="M1 2.75A.75.75 0 0 1 1.75 2h12.5a.75.75 0 0 1 0 1.5H1.75A.75.75 0 0 1 1 2.75Zm0 5A.75.75 0 0 1 1.75 7h12.5a.75.75 0 0 1 0 1.5H1.75A.75.75 0 0 1 1 7.75Zm0 5a.75.75 0 0 1 .75-.75h12.5a.75.75 0 0 1 0 1.5H1.75a.75.75 0 0 1-.75-.75Z" />
                   </svg>
-                  项目列表
+                  项目分类
                 </button>
               )}
 
@@ -375,33 +358,95 @@ export default function GithubProjects(): React.JSX.Element {
                   className={styles.search}
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
-                  placeholder="搜索项目名称、描述或语言…"
-                  aria-label="搜索项目"
+                  placeholder={
+                    isStarredView
+                      ? '搜索仓库名、描述或语言…'
+                      : '搜索项目名称、描述或语言…'
+                  }
+                  aria-label={isStarredView ? '搜索 Star 过的项目' : '搜索项目'}
                 />
               </div>
 
-              <div className={styles.filters} role="group" aria-label="项目筛选">
-                {FILTERS.map((item) => (
-                  <button
-                    key={item.value}
-                    type="button"
-                    className={clsx(
-                      styles.filter,
-                      filter === item.value && styles.filterActive,
-                    )}
-                    onClick={() => setFilter(item.value)}
-                    aria-pressed={filter === item.value}>
-                    {item.label}
-                    <span className={styles.filterCount}>
-                      {counts[item.value]}
-                    </span>
-                  </button>
-                ))}
-              </div>
+              {!isStarredView && (
+                <div
+                  className={styles.filters}
+                  role="group"
+                  aria-label="项目筛选">
+                  {FILTERS.map((item) => (
+                    <button
+                      key={item.value}
+                      type="button"
+                      className={clsx(
+                        styles.filter,
+                        filter === item.value && styles.filterActive,
+                      )}
+                      onClick={() => setFilter(item.value)}
+                      aria-pressed={filter === item.value}>
+                      {item.label}
+                      <span className={styles.filterCount}>
+                        {counts[item.value]}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
 
             <div className={styles.grid}>
-              {visibleRepos.map((repo) => {
+              {isStarredView
+                ? visibleStarred.map((repo) => {
+                    const color =
+                      (repo.language && LANGUAGE_COLORS[repo.language]) ||
+                      '#8b949e';
+                    const starredAt = formatDate(repo.starredAt);
+
+                    return (
+                      <a
+                        key={repo.fullName}
+                        className={styles.card}
+                        href={repo.url}
+                        target="_blank"
+                        rel="noreferrer noopener">
+                        <div className={styles.cardHead}>
+                          <RepoIcon />
+                          <span className={styles.cardName}>
+                            {repo.fullName}
+                          </span>
+                        </div>
+
+                        <p className={styles.cardDesc}>
+                          {repo.description || '暂无描述'}
+                        </p>
+
+                        <div className={styles.cardMeta}>
+                          {repo.language && (
+                            <span className={styles.language}>
+                              <i
+                                className={styles.languageDot}
+                                style={{backgroundColor: color}}
+                                aria-hidden="true"
+                              />
+                              {repo.language}
+                            </span>
+                          )}
+                          <span className={styles.stat}>
+                            <StarIcon />
+                            {formatStars(repo.stars)}
+                          </span>
+                          {starredAt && (
+                            <span className={styles.date}>
+                              {starredAt} 收藏
+                            </span>
+                          )}
+                        </div>
+
+                        <span className={styles.cardCta}>
+                          在 GitHub 查看 <span aria-hidden="true">↗</span>
+                        </span>
+                      </a>
+                    );
+                  })
+                : visibleRepos.map((repo) => {
                 const color =
                   (repo.language && LANGUAGE_COLORS[repo.language]) || '#8b949e';
                 const pushedAt = formatDate(repo.pushedAt);
@@ -487,7 +532,7 @@ export default function GithubProjects(): React.JSX.Element {
               })}
             </div>
 
-            {visibleRepos.length === 0 && (
+            {visibleCount === 0 && (
               <div className={styles.empty}>
                 <p>没有匹配的项目。</p>
                 <button
