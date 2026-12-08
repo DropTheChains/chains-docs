@@ -107,6 +107,7 @@ const config: Config = {
           label: '项目', // 菜单项名称
           position: 'left', // 显示在导航栏左侧
         },
+        // 普通链接，不是 docSidebar
         // {
         //   href: 'https://github.com/facebook/docusaurus', // 外部链接
         //   label: 'GitHub', // 菜单项名称
